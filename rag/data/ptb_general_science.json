@@ -1,0 +1,350 @@
+[
+  {
+    "chapter_ref": "PTB.GSCI.7.CH1",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 1,
+    "chapter_title": "Properties of Matter",
+    "prerequisite_chapters": [],
+    "topics": [
+      "States of Matter",
+      "Properties of Solids, Liquids and Gases",
+      "Changes of State",
+      "Melting and Boiling Points",
+      "Diffusion",
+      "Density and its Measurement"
+    ],
+    "learning_outcomes": [
+      "Describe the three states of matter and their properties",
+      "Explain melting, freezing, evaporation, condensation, and sublimation",
+      "Define and calculate density",
+      "Explain diffusion in liquids and gases with examples",
+      "Distinguish between physical and chemical properties of matter"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH2",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 2,
+    "chapter_title": "Physical and Chemical Changes",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH1"],
+    "topics": [
+      "Physical Changes",
+      "Chemical Changes",
+      "Differences between Physical and Chemical Changes",
+      "Signs of a Chemical Change",
+      "Reversible and Irreversible Changes",
+      "Examples from Daily Life"
+    ],
+    "learning_outcomes": [
+      "Distinguish between physical and chemical changes with examples",
+      "Identify signs of a chemical change: color change, gas formation, heat/light, precipitate",
+      "Classify everyday changes as physical or chemical",
+      "Explain reversible and irreversible changes",
+      "Perform and describe simple observations of chemical and physical changes"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH3",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 3,
+    "chapter_title": "Atoms and Molecules",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH1", "PTB.GSCI.7.CH2"],
+    "topics": [
+      "Dalton's Atomic Theory",
+      "Structure of an Atom",
+      "Protons, Neutrons and Electrons",
+      "Atomic Number and Mass Number",
+      "Molecules and Compounds",
+      "Chemical Formulas",
+      "Elements and Compounds",
+      "Ions and Ionic Compounds"
+    ],
+    "learning_outcomes": [
+      "State Dalton's atomic theory and its postulates",
+      "Describe the structure of an atom with protons, neutrons, and electrons",
+      "Define atomic number and mass number",
+      "Distinguish between elements, compounds, and mixtures",
+      "Write and interpret chemical formulas of common compounds",
+      "Define ions and explain ionic bond formation",
+      "Identify molecules from given chemical formulas"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH4",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 4,
+    "chapter_title": "Electricity and Magnetism",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH1"],
+    "topics": [
+      "Electric Charge",
+      "Static Electricity",
+      "Electric Current",
+      "Electric Circuit Components",
+      "Series and Parallel Circuits",
+      "Ohm's Law",
+      "Conductors and Insulators",
+      "Magnetism",
+      "Properties of Magnets",
+      "Magnetic Field",
+      "Electromagnetism",
+      "Uses of Electromagnets"
+    ],
+    "learning_outcomes": [
+      "Define electric charge and distinguish between positive and negative charges",
+      "Explain static electricity and give examples",
+      "Define electric current and its unit (ampere)",
+      "Identify components of an electric circuit: cell, switch, bulb, wire",
+      "Draw and interpret series and parallel circuits",
+      "State Ohm's Law and apply it to simple calculations (V = IR)",
+      "Distinguish between conductors and insulators",
+      "Describe properties of magnets: attraction, repulsion, poles",
+      "Explain a magnetic field and draw field lines around a bar magnet",
+      "Describe the principle of an electromagnet and its everyday uses"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH5",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 5,
+    "chapter_title": "Light",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH1"],
+    "topics": [
+      "Properties of Light",
+      "Reflection of Light",
+      "Laws of Reflection",
+      "Types of Mirrors: Plane, Concave, Convex",
+      "Refraction of Light",
+      "Laws of Refraction",
+      "Lenses: Convex and Concave",
+      "Dispersion of Light",
+      "Rainbow Formation"
+    ],
+    "learning_outcomes": [
+      "State the properties of light (travels in straight lines, speed)",
+      "State and apply the laws of reflection",
+      "Distinguish between plane, concave, and convex mirrors and their uses",
+      "Define and explain refraction of light",
+      "Distinguish between convex and concave lenses and their uses",
+      "Explain dispersion of light through a prism",
+      "Explain the formation of a rainbow"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH6",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 6,
+    "chapter_title": "Acids, Bases and Salts",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH2", "PTB.GSCI.7.CH3"],
+    "topics": [
+      "Definition of Acids",
+      "Properties of Acids",
+      "Definition of Bases",
+      "Properties of Bases",
+      "Indicators: Litmus, Phenolphthalein, Universal Indicator",
+      "pH Scale",
+      "Neutralization Reaction",
+      "Definition and Formation of Salts",
+      "Common Acids and Bases in Daily Life"
+    ],
+    "learning_outcomes": [
+      "Define acids and bases and list their physical and chemical properties",
+      "Identify acids and bases using litmus and other indicators",
+      "Explain the pH scale and classify substances as acidic, basic, or neutral",
+      "Describe the neutralization reaction with equation: acid + base → salt + water",
+      "Define salts and give examples of common salts",
+      "Identify everyday acids (vinegar, lemon juice) and bases (baking soda, soap)",
+      "Explain the importance of pH in daily life (soil, stomach, blood)"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH7",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 7,
+    "chapter_title": "The Atmosphere",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH1", "PTB.GSCI.7.CH3"],
+    "topics": [
+      "Composition of Air",
+      "Layers of the Atmosphere: Troposphere, Stratosphere, Mesosphere, Thermosphere",
+      "Importance of the Atmosphere",
+      "Ozone Layer and its Role",
+      "Greenhouse Effect",
+      "Air Pollution: Causes and Effects",
+      "Acid Rain"
+    ],
+    "learning_outcomes": [
+      "State the composition of air (78% N₂, 21% O₂, 0.03% CO₂, other gases)",
+      "Name and describe the four layers of the atmosphere",
+      "Explain the role of the ozone layer in protecting life",
+      "Describe the greenhouse effect and its consequences",
+      "Identify causes and effects of air pollution",
+      "Explain the formation and harmful effects of acid rain"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH8",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 8,
+    "chapter_title": "Weather and Climate",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH7"],
+    "topics": [
+      "Difference between Weather and Climate",
+      "Elements of Weather: Temperature, Humidity, Rainfall, Wind Speed",
+      "Measuring Weather: Thermometer, Rain Gauge, Barometer, Hygrometer",
+      "Cloud Types and Rainfall",
+      "Monsoon in Pakistan",
+      "Climate Zones of Pakistan",
+      "Climate Change and Global Warming"
+    ],
+    "learning_outcomes": [
+      "Distinguish between weather and climate",
+      "Identify and describe the elements of weather",
+      "Name instruments used to measure weather elements",
+      "Explain the formation of clouds and different types of rainfall",
+      "Describe the monsoon and its importance for Pakistan",
+      "Identify major climate zones of Pakistan",
+      "Explain the causes and effects of global warming and climate change"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH9",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 9,
+    "chapter_title": "Human Digestive System",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH3"],
+    "topics": [
+      "Nutrition and Nutrients",
+      "Carbohydrates, Proteins, Fats, Vitamins, Minerals, Water",
+      "Balanced Diet",
+      "Organs of the Digestive System",
+      "Process of Digestion: Mouth to Anus",
+      "Role of Enzymes in Digestion",
+      "Absorption of Nutrients",
+      "Deficiency Diseases"
+    ],
+    "learning_outcomes": [
+      "Define nutrition and list the six classes of nutrients",
+      "Explain the importance of a balanced diet",
+      "Name and describe the organs of the digestive system",
+      "Explain the mechanical and chemical digestion process step by step",
+      "Describe the role of digestive enzymes: amylase, pepsin, lipase",
+      "Explain how digested nutrients are absorbed in the small intestine",
+      "Identify common deficiency diseases and their causes"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH10",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 10,
+    "chapter_title": "Human Respiratory System",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH3", "PTB.GSCI.7.CH9"],
+    "topics": [
+      "Importance of Respiration",
+      "Organs of the Respiratory System",
+      "Mechanism of Breathing: Inhalation and Exhalation",
+      "Gas Exchange in the Lungs",
+      "Cellular Respiration",
+      "Aerobic and Anaerobic Respiration",
+      "Respiratory Diseases: Asthma, Bronchitis"
+    ],
+    "learning_outcomes": [
+      "Explain the importance of respiration in living organisms",
+      "Name and describe organs of the respiratory system",
+      "Describe the mechanism of inhalation and exhalation",
+      "Explain gas exchange between alveoli and blood capillaries",
+      "Write the equation for aerobic respiration: C₆H₁₂O₆ + O₂ → CO₂ + H₂O + energy",
+      "Distinguish between aerobic and anaerobic respiration",
+      "Describe causes and symptoms of asthma and bronchitis"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH11",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 11,
+    "chapter_title": "Human Circulatory System",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH9", "PTB.GSCI.7.CH10"],
+    "topics": [
+      "Importance of Circulation",
+      "Components of Blood: RBC, WBC, Platelets, Plasma",
+      "Heart Structure and Function",
+      "Heartbeat and Pulse",
+      "Blood Vessels: Arteries, Veins, Capillaries",
+      "Pulmonary and Systemic Circulation",
+      "Blood Groups",
+      "Diseases of the Circulatory System"
+    ],
+    "learning_outcomes": [
+      "Explain the importance of the circulatory system",
+      "Describe the components of blood and their functions",
+      "Describe the structure of the heart and its four chambers",
+      "Distinguish between arteries, veins, and capillaries",
+      "Explain pulmonary and systemic circulation",
+      "Identify the four blood groups and explain blood transfusion compatibility",
+      "Describe common circulatory diseases: hypertension, heart attack"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH12",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 12,
+    "chapter_title": "Plant Kingdom",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH3"],
+    "topics": [
+      "Classification of Plants",
+      "Non-vascular Plants: Mosses and Liverworts",
+      "Vascular Plants: Ferns, Gymnosperms, Angiosperms",
+      "Photosynthesis",
+      "Transpiration",
+      "Plant Reproduction: Asexual and Sexual",
+      "Pollination and Fertilization in Flowering Plants",
+      "Seed Dispersal"
+    ],
+    "learning_outcomes": [
+      "Classify plants into major groups with examples",
+      "Distinguish between vascular and non-vascular plants",
+      "Write the equation for photosynthesis and explain its importance",
+      "Explain transpiration and its role in water movement",
+      "Distinguish between asexual and sexual reproduction in plants",
+      "Explain pollination, fertilization, and seed formation",
+      "Describe methods of seed dispersal: wind, water, animals, explosion"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.GSCI.7.CH13",
+    "ptb_class": 7,
+    "subject": "general_science",
+    "chapter_number": 13,
+    "chapter_title": "Microorganisms",
+    "prerequisite_chapters": ["PTB.GSCI.7.CH3", "PTB.GSCI.7.CH6"],
+    "topics": [
+      "Types of Microorganisms: Bacteria, Viruses, Fungi, Protozoa",
+      "Useful Microorganisms",
+      "Harmful Microorganisms",
+      "Diseases caused by Microorganisms",
+      "Spread of Diseases",
+      "Prevention and Control of Diseases",
+      "Antibiotics and Vaccines",
+      "Fermentation"
+    ],
+    "learning_outcomes": [
+      "Classify microorganisms into bacteria, viruses, fungi, and protozoa",
+      "Give examples of useful microorganisms (yogurt, antibiotics, decomposition)",
+      "Identify diseases caused by bacteria, viruses, and protozoa",
+      "Explain how infectious diseases spread",
+      "Describe methods of preventing disease: hygiene, vaccination, sterilization",
+      "Explain the role of antibiotics and vaccines",
+      "Describe the fermentation process and its uses"
+    ]
+  }
+]

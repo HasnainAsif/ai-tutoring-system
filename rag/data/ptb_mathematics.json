@@ -1,0 +1,401 @@
+[
+  {
+    "chapter_ref": "PTB.MATH.9.CH1",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 1,
+    "chapter_title": "Matrices and Determinants",
+    "prerequisite_chapters": [],
+    "topics": [
+      "Introduction to Matrices",
+      "Types of Matrices",
+      "Addition and Subtraction of Matrices",
+      "Scalar Multiplication",
+      "Matrix Multiplication",
+      "Determinant of a 2x2 Matrix",
+      "Multiplicative Inverse of a Matrix",
+      "Solving Linear Equations using Matrices"
+    ],
+    "learning_outcomes": [
+      "Define a matrix and identify its order",
+      "Classify matrices as row, column, square, zero, identity, and rectangular",
+      "Perform addition, subtraction, and scalar multiplication of matrices",
+      "Multiply two compatible matrices",
+      "Calculate the determinant of a 2x2 matrix",
+      "Find the multiplicative inverse of a 2x2 matrix",
+      "Solve a system of two linear equations using the matrix method"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH2",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 2,
+    "chapter_title": "Real and Complex Numbers",
+    "prerequisite_chapters": [],
+    "topics": [
+      "Classification of Real Numbers",
+      "Properties of Real Numbers",
+      "Radicals and Radicands",
+      "Laws of Exponents",
+      "Complex Numbers",
+      "Real and Imaginary Parts",
+      "Operations on Complex Numbers"
+    ],
+    "learning_outcomes": [
+      "Classify real numbers into natural, whole, integer, rational, and irrational",
+      "Apply commutative, associative, distributive, and identity properties",
+      "Simplify expressions involving radicals",
+      "Apply laws of exponents with rational exponents",
+      "Define complex numbers and identify real and imaginary parts",
+      "Perform addition, subtraction, and multiplication of complex numbers"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH3",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 3,
+    "chapter_title": "Logarithms",
+    "prerequisite_chapters": ["PTB.MATH.9.CH2"],
+    "topics": [
+      "Scientific Notation",
+      "Logarithm Definition",
+      "Common Logarithm",
+      "Laws of Logarithm",
+      "Natural Logarithm",
+      "Change of Base Formula",
+      "Application of Logarithms",
+      "Antilogarithm",
+      "Characteristic and Mantissa"
+    ],
+    "learning_outcomes": [
+      "Express numbers in scientific notation",
+      "Define logarithm as the inverse of exponentiation",
+      "Distinguish between common (base-10) and natural (base-e) logarithms",
+      "Apply the product, quotient, and power laws of logarithms",
+      "Use log tables to find logarithm and antilogarithm values",
+      "Identify characteristic and mantissa from a logarithm value",
+      "Apply logarithms to solve real-life problems involving multiplication and division"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH4",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 4,
+    "chapter_title": "Algebraic Expressions and Algebraic Formulas",
+    "prerequisite_chapters": ["PTB.MATH.9.CH2"],
+    "topics": [
+      "Algebraic Expressions",
+      "Polynomials",
+      "Types of Polynomials",
+      "Addition and Subtraction of Polynomials",
+      "Algebraic Identities",
+      "Expansion of Binomials",
+      "Surds and their Simplification",
+      "Square Root of Algebraic Expressions"
+    ],
+    "learning_outcomes": [
+      "Define and identify algebraic expressions and polynomials",
+      "Classify polynomials by degree and number of terms",
+      "Add and subtract polynomials",
+      "Apply standard algebraic identities: (a+b)², (a-b)², (a+b)³, (a-b)³",
+      "Expand binomials using algebraic formulas",
+      "Simplify surd expressions",
+      "Find the square root of a polynomial"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH5",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 5,
+    "chapter_title": "Factorization",
+    "prerequisite_chapters": ["PTB.MATH.9.CH4"],
+    "topics": [
+      "Factors and Factorization",
+      "Factorization by Taking Common Factors",
+      "Factorization by Grouping",
+      "Factorization of Difference of Two Squares",
+      "Factorization of Sum and Difference of Two Cubes",
+      "Factorization of Quadratic Trinomials",
+      "Remainder Theorem",
+      "Factor Theorem"
+    ],
+    "learning_outcomes": [
+      "Identify factors of algebraic expressions",
+      "Factorize by extracting common factors",
+      "Factorize by regrouping terms",
+      "Apply the identity a² - b² = (a+b)(a-b)",
+      "Factorize sum and difference of cubes using standard formulas",
+      "Factorize quadratic trinomials by splitting the middle term",
+      "Apply the remainder and factor theorems"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH6",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 6,
+    "chapter_title": "Algebraic Manipulation",
+    "prerequisite_chapters": ["PTB.MATH.9.CH4", "PTB.MATH.9.CH5"],
+    "topics": [
+      "Highest Common Factor (HCF)",
+      "Least Common Multiple (LCM)",
+      "HCF and LCM of Polynomials",
+      "Basic Operations on Algebraic Fractions",
+      "Square Root of Algebraic Expressions by Factorization",
+      "Square Root by Division Method"
+    ],
+    "learning_outcomes": [
+      "Find HCF of algebraic expressions using factorization",
+      "Find LCM of algebraic expressions",
+      "Add, subtract, multiply, and divide algebraic fractions",
+      "Simplify complex algebraic fractions",
+      "Find the square root of an algebraic expression by factorization",
+      "Apply the division method to find the square root of a polynomial"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH7",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 7,
+    "chapter_title": "Linear Equations and Inequalities",
+    "prerequisite_chapters": ["PTB.MATH.9.CH4", "PTB.MATH.9.CH6"],
+    "topics": [
+      "Linear Equations in One Variable",
+      "Solving Linear Equations",
+      "Equations Involving Absolute Value",
+      "Linear Inequalities",
+      "Solving Linear Inequalities",
+      "Linear Equations in Two Variables",
+      "Simultaneous Linear Equations",
+      "Methods of Solving Simultaneous Equations (Substitution, Elimination, Cross-Multiplication)"
+    ],
+    "learning_outcomes": [
+      "Solve linear equations in one variable",
+      "Solve equations involving absolute values",
+      "Solve and graph linear inequalities on a number line",
+      "Form linear equations from word problems",
+      "Solve simultaneous linear equations using substitution and elimination",
+      "Verify solutions of simultaneous equations"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH8",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 8,
+    "chapter_title": "Linear Graphs and their Application",
+    "prerequisite_chapters": ["PTB.MATH.9.CH7"],
+    "topics": [
+      "Cartesian Plane",
+      "Plotting Points",
+      "Graphing Linear Equations",
+      "Slope of a Line",
+      "X-intercept and Y-intercept",
+      "Distance Formula",
+      "Collinear Points",
+      "Application of Linear Graphs"
+    ],
+    "learning_outcomes": [
+      "Plot ordered pairs on the Cartesian plane",
+      "Draw the graph of a linear equation in two variables",
+      "Calculate the slope of a line given two points",
+      "Identify x-intercept and y-intercept from a graph",
+      "Apply the distance formula to find distance between two points",
+      "Determine whether three points are collinear",
+      "Interpret real-life situations using linear graphs"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH9",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 9,
+    "chapter_title": "Introduction to Coordinate Geometry",
+    "prerequisite_chapters": ["PTB.MATH.9.CH7", "PTB.MATH.9.CH8"],
+    "topics": [
+      "Coordinate System",
+      "Midpoint Formula",
+      "Distance Formula",
+      "Collinearity of Points",
+      "Section Formula"
+    ],
+    "learning_outcomes": [
+      "Define coordinate geometry and the Cartesian plane",
+      "Find the midpoint of a line segment using the midpoint formula",
+      "Apply the distance formula between two points",
+      "Test collinearity of three given points",
+      "Divide a line segment in a given ratio using the section formula"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH10",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 10,
+    "chapter_title": "Congruent Triangles",
+    "prerequisite_chapters": [],
+    "topics": [
+      "Congruency of Triangles",
+      "Congruence Postulates: SSS, SAS, ASA, AAS, RHS",
+      "Properties of Isosceles Triangles",
+      "Theorems on Congruent Triangles"
+    ],
+    "learning_outcomes": [
+      "Define congruency of triangles",
+      "Apply SSS, SAS, ASA, AAS, and RHS congruence conditions",
+      "Prove properties of isosceles triangles",
+      "Solve riders based on congruent triangle theorems"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH11",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 11,
+    "chapter_title": "Parallelograms and Triangles",
+    "prerequisite_chapters": ["PTB.MATH.9.CH10"],
+    "topics": [
+      "Properties of Parallelograms",
+      "Theorems on Parallelograms",
+      "Mid-Point Theorem",
+      "Relation between Parallelogram and Triangle Areas"
+    ],
+    "learning_outcomes": [
+      "State and prove properties of parallelograms",
+      "Apply the mid-point theorem to triangles",
+      "Prove that a triangle is half the parallelogram on the same base"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH12",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 12,
+    "chapter_title": "Line Bisectors and Angle Bisectors",
+    "prerequisite_chapters": ["PTB.MATH.9.CH10"],
+    "topics": [
+      "Right Bisector of a Line Segment",
+      "Perpendicular from a Point to a Line",
+      "Angle Bisector",
+      "Theorems on Bisectors",
+      "Concurrent Lines"
+    ],
+    "learning_outcomes": [
+      "Construct the right bisector of a line segment",
+      "Prove the locus of points equidistant from two points",
+      "Construct and identify angle bisectors",
+      "Prove theorems related to bisectors of angles and sides"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH13",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 13,
+    "chapter_title": "Sides and Angles of a Triangle",
+    "prerequisite_chapters": ["PTB.MATH.9.CH10", "PTB.MATH.9.CH12"],
+    "topics": [
+      "Relation between Sides and Angles",
+      "Triangle Inequality",
+      "Exterior Angle Theorem",
+      "Theorems on Sides and Angles"
+    ],
+    "learning_outcomes": [
+      "State the relationship between sides and opposite angles of a triangle",
+      "Apply the triangle inequality theorem",
+      "Prove the exterior angle theorem",
+      "Solve problems using theorems about sides and angles"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH14",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 14,
+    "chapter_title": "Ratio and Proportion",
+    "prerequisite_chapters": ["PTB.MATH.9.CH4", "PTB.MATH.9.CH6"],
+    "topics": [
+      "Ratio",
+      "Proportion",
+      "Properties of Proportion",
+      "Componendo and Dividendo",
+      "Theorems on Proportion",
+      "Application of Ratio and Proportion in Geometry"
+    ],
+    "learning_outcomes": [
+      "Define and simplify ratios",
+      "Identify and set up proportions",
+      "Apply properties of proportion including invertendo, alternendo, componendo, dividendo",
+      "Prove theorems using proportional reasoning",
+      "Apply ratio and proportion to solve geometric problems"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH15",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 15,
+    "chapter_title": "Pythagoras' Theorem",
+    "prerequisite_chapters": ["PTB.MATH.9.CH10", "PTB.MATH.9.CH13"],
+    "topics": [
+      "Pythagoras' Theorem Statement",
+      "Proof of Pythagoras' Theorem",
+      "Converse of Pythagoras' Theorem",
+      "Applications of Pythagoras' Theorem",
+      "Pythagorean Triples"
+    ],
+    "learning_outcomes": [
+      "State and prove Pythagoras' theorem",
+      "Apply the theorem to find missing sides of a right triangle",
+      "Prove the converse of Pythagoras' theorem",
+      "Identify Pythagorean triples",
+      "Solve real-life problems using Pythagoras' theorem"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH16",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 16,
+    "chapter_title": "Theorems Related with Area",
+    "prerequisite_chapters": ["PTB.MATH.9.CH11", "PTB.MATH.9.CH15"],
+    "topics": [
+      "Area of Parallelogram",
+      "Area of Triangle",
+      "Relation of Areas of Triangles with Same Base",
+      "Theorems on Areas of Polygons"
+    ],
+    "learning_outcomes": [
+      "Prove that parallelograms on the same base and between the same parallels are equal in area",
+      "Prove area relationships between triangles and parallelograms",
+      "Apply area theorems to solve geometric problems"
+    ]
+  },
+  {
+    "chapter_ref": "PTB.MATH.9.CH17",
+    "ptb_class": 9,
+    "subject": "mathematics",
+    "chapter_number": 17,
+    "chapter_title": "Practical Geometry",
+    "prerequisite_chapters": ["PTB.MATH.9.CH10", "PTB.MATH.9.CH11", "PTB.MATH.9.CH12", "PTB.MATH.9.CH15"],
+    "topics": [
+      "Construction of Triangle given SSS, SAS, AAS",
+      "Construction of Right-Angled Triangle",
+      "Construction of Parallelogram",
+      "Division of Line Segment",
+      "Construction of Polygon"
+    ],
+    "learning_outcomes": [
+      "Construct triangles given different combinations of sides and angles",
+      "Construct a right-angled triangle given hypotenuse and one side",
+      "Construct a parallelogram given sides and an angle",
+      "Divide a line segment into equal parts using geometric construction",
+      "Construct regular polygons inscribed in a circle"
+    ]
+  }
+]
