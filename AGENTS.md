@@ -13,6 +13,7 @@
 - Always confirm anything which is ambigious. Do not assume things.
 - During following plan, always use your knowledge for which code to accept and which not to accept.
 - You can disagree with snippets and could comeup with better code. But you have to explain, why you did this.
+- Follow the plan from file docs/follow-plan-v1.md
 
 ## Code Requirements
 

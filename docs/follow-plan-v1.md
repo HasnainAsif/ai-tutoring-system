@@ -2,7 +2,9 @@
 
 Follow these steps in order. Check each item off as you complete it.
 
-**Stack:** gpt-4o + text-embedding-3-small via `langchain-openai` · Chroma in-memory · Tavily search · sqlite3 (Python stdlib, no ORM) · FastAPI · Streamlit
+**Stack:** gpt-4o-mini + text-embedding-3-small via `langchain-openai` · Chroma persistent · Tavily search · sqlite3 (Python stdlib, no ORM) · FastAPI · Streamlit
+
+> **Model config:** All model names are defined in `config.py` as per-agent constants (`DIAGNOSTIC_MODEL`, `CURRICULUM_MODEL`, `SEQUENCING_MODEL`, `RESOURCE_MODEL`, `PLAN_GENERATION_MODEL`, `VALIDATOR_MODEL`, `EMBEDDING_MODEL`). Each agent imports its own constant — change one without affecting others.
 
 ---
 
@@ -90,25 +92,31 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 4 — RAG Pipeline
 
-- [ ] **4.1** Create `rag/standards_embedder.py`:
+- [x] **4.1** Create `rag/standards_embedder.py`:
   - Load all `rag/data/ptb_*.json` files
   - For each chapter, create a `Document`:
     - `page_content` = chapter title + topics + learning outcomes (joined as text)
     - `metadata` = `{chapter_ref, ptb_class, subject, chapter_title, prerequisite_chapters}`
-  - Use `OpenAIEmbeddings(model="text-embedding-3-small")` — NOT HuggingFace
-  - Build in-memory Chroma: `Chroma.from_documents(docs, embeddings, collection_name="ptb_curriculum")`
+  - Use `OpenAIEmbeddings(model=EMBEDDING_MODEL)` from `config.py` — NOT HuggingFace
+  - Use **persistent** Chroma: `persist_directory="./chroma_db"`, `collection_name="ptb_curriculum"`
+  - On startup: load existing collection if it exists, build and persist only if it doesn't
   - Export `vectorstore` as module-level singleton (initialized once at import time)
 
-- [ ] **4.2** Create `rag/standards_retriever.py`:
+- [x] **4.2** Create `rag/standards_retriever.py`:
   - Import `vectorstore` from `rag.standards_embedder`
-  - Expose `query_curriculum(topic: str, k: int = 3) -> list` → calls `vectorstore.similarity_search_with_score(topic, k=k)`
-  - Returns list of `(Document, float)` tuples
+  - Expose `query_curriculum(topic: str, k: int = 3, ptb_class: int = None, subject: str = None) -> list`
+  - If `ptb_class` and `subject` provided → apply ChromaDB `where` filter: `{"ptb_class": ptb_class, "subject": subject}`
+  - Calls `vectorstore.similarity_search_with_score(topic, k=k, filter=...)` → returns list of `(Document, float)` tuples
 
-- [ ] **4.3** Verify RAG:
+- [x] **4.3** Verify RAG:
   ```python
   from rag.standards_retriever import query_curriculum
+  # Smoke test — no filter, just confirm semantic search works
   results = query_curriculum("Logarithms", k=3)
   print(results[0])  # expect PTB.MATH.9.CH3 with score >= 0.70
+  # Filtered test — confirm class/subject filter works
+  results = query_curriculum("Logarithms", k=3, ptb_class=9, subject="mathematics")
+  print(results[0])  # same result, but scoped to class 9 math only
   ```
 
 ---
@@ -132,7 +140,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 - [ ] **6.1** Create `agents/diagnostic_agent.py`:
   - Function: `diagnostic_node(state: TutoringState) -> dict`
-  - LLM: `ChatOpenAI(model="gpt-4o")` with `with_structured_output(DiagnosticOutput)`
+  - LLM: `ChatOpenAI(model=DIAGNOSTIC_MODEL)` from `config.py` with `with_structured_output(DiagnosticOutput)`
   - Logic: compute mastery % per topic → classify severity → exclude ≥80% → rank by priority (severe=1, moderate=2, mild=3)
   - Return: `{"diagnosed_gaps": [...], "reasoning_trace": state["reasoning_trace"] + [new_entry]}`
 
@@ -151,10 +159,10 @@ Follow these steps in order. Check each item off as you complete it.
 - [ ] **7.1** Create `agents/curriculum_agent.py`:
   - Function: `curriculum_node(state: TutoringState) -> dict`
   - For each gap topic:
-    - `docs_with_scores = vectorstore.similarity_search_with_score(topic, k=3)`
+    - `docs_with_scores = query_curriculum(topic, k=3, ptb_class=state["ptb_class"], subject=state["subject"])`
     - `best_score = docs_with_scores[0][1]`
     - If `best_score < 0.70` → return `{"error_message": f"Could not confidently match '{topic}' to any PTB chapter (best score: {best_score:.2f}). Please check the topic name and try again."}`
-    - If `best_score >= 0.70` → LLM confirms match using `ChatOpenAI(model="gpt-4o").with_structured_output(VerifiedStandard)`
+    - If `best_score >= 0.70` → LLM confirms match using `ChatOpenAI(model=CURRICULUM_MODEL).with_structured_output(VerifiedStandard)`
   - Return: `{"aligned_standards": [...], "reasoning_trace": [...]}` on success
 
 - [ ] **7.2** Test error path (score < 0.70):
@@ -171,7 +179,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 - [ ] **8.1** Create `agents/sequencing_agent.py`:
   - Function: `sequencing_node(state: TutoringState) -> dict`
-  - LLM: `ChatOpenAI(model="gpt-4o")` with `with_structured_output(SequencingOutput)`
+  - LLM: `ChatOpenAI(model=SEQUENCING_MODEL)` from `config.py` with `with_structured_output(SequencingOutput)`
   - Orders topics by PTB chapter prerequisites (use `prerequisite_chapters` from aligned metadata)
   - Assigns `week_assignment` 1–4: severe gaps in Week 1, advanced synthesis in Week 4
   - Generates plain-English reasoning per ordering decision, e.g. _"We cover Algebraic Expressions before Logarithms because logarithms require algebraic fluency per PTB Class 9 syllabus."_
@@ -205,7 +213,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 - [ ] **10.1** Create `agents/plan_generation_agent.py`:
   - Function: `plan_generation_node(state: TutoringState) -> dict`
-  - LLM: `ChatOpenAI(model="gpt-4o")` with `with_structured_output(StudyPlan)`
+  - LLM: `ChatOpenAI(model=PLAN_GENERATION_MODEL)` from `config.py` with `with_structured_output(StudyPlan)`
   - Inputs used: `sequenced_topics`, `sourced_resources`, `diagnosed_gaps`
   - Build 4-week JSON plan. Each week has: `week`, `theme`, `topics`, `daily_tasks` (Mon–Fri, 45 min each with resource_url), `check_in_questions` (≥3), `learning_objectives`
   - Distribute: severe gaps → Week 1; synthesis → Week 4
@@ -219,7 +227,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 - [ ] **11.1** Create `agents/validator_agent.py`:
   - Function: `validator_node(state: TutoringState) -> dict`
-  - LLM: `ChatOpenAI(model="gpt-4o")` with `with_structured_output(ValidationResult)`
+  - LLM: `ChatOpenAI(model=VALIDATOR_MODEL)` from `config.py` with `with_structured_output(ValidationResult)`
   - Checks:
     1. All diagnosed gap topics appear somewhere in the plan
     2. Difficulty progresses logically (no Week 1 advanced topics)
