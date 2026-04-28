@@ -123,16 +123,17 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 5 — Tools
 
-- [ ] **5.1** Create `tools/standards_lookup.py`:
-  - `retriever = vectorstore.as_retriever(search_kwargs={"k": 3})`
-  - `standards_tool = create_retriever_tool(retriever, "standards_lookup", "Search Punjab Text Board curriculum chapters by topic and class")`
-  - Export `standards_tool`
+- [x] **5.1** Create `tools/standards_lookup.py`:
+  - Build a filtered retriever with class and subject: `vectorstore.as_retriever(search_kwargs={"k": 3, "filter": {"$and": [{"ptb_class": ptb_class}, {"subject": subject}]}})`
+  - Wrap with `create_retriever_tool(retriever, "standards_lookup", "Search Punjab Text Board curriculum chapters by topic, class and subject")`
+  - Export `get_standards_tool(ptb_class: int, subject: str)` — returns a configured tool instance
+  - **⚑ FLAG:** This tool wraps the same ChromaDB vectorstore as `query_curriculum` in `rag/standards_retriever.py`. Difference: `query_curriculum` is a plain Python function (called directly in agent code), `standards_tool` is a LangChain tool (bindable to an LLM via `bind_tools()`). If agents call `query_curriculum` directly (as in Step 7), this tool may be redundant. Decide per agent in future steps whether to use the tool or the direct function.
 
-- [ ] **5.2** Create `tools/tavily_search.py`:
-  - `tavily_tool = TavilySearchResults(max_results=5)` from `langchain_tavily`
+- [x] **5.2** Create `tools/tavily_search.py`:
+  - `tavily_tool = TavilySearch(max_results=5)` from `langchain_tavily`
   - Export `tavily_tool`
 
-- [ ] **5.3** Quick import check: `from tools.tavily_search import tavily_tool` — no errors
+- [x] **5.3** Quick import check: `from tools.tavily_search import tavily_tool` — no errors
 
 ---
 
