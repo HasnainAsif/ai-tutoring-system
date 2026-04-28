@@ -205,6 +205,23 @@ When a check-in is submitted and weak topics are found, an optional 7th agent re
 
 ---
 
+## Additional PTB Curriculum Datasets (deferred from V1 MVP)
+
+Add these JSON files to `rag/data/` using the same format as `ptb_mathematics.json`:
+
+| File | Coverage |
+|---|---|
+| `ptb_physics.json` | PTB Class 9–12 Physics chapters |
+| `ptb_chemistry.json` | PTB Class 9–12 Chemistry chapters |
+| `ptb_biology.json` | PTB Class 9–12 Biology chapters |
+| `ptb_english.json` | PTB Class 6–12 English chapters |
+| `ptb_urdu.json` | PTB Class 6–12 Urdu chapters |
+| `ptb_computer_science.json` | PTB Class 9–12 Computer Science chapters |
+
+After adding, re-run: `python -c "import json, glob; [json.load(open(f, encoding='utf-8')) for f in glob.glob('rag/data/*.json')]; print('All valid')"`
+
+---
+
 ## Build Order (V2 — incremental on top of V1)
 
 | Step | Files | Note |

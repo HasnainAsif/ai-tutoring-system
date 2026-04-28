@@ -17,10 +17,12 @@
 ## Code Requirements
 
 - keep code simple and clean. Donot complicate things
-- Use proper commenting whereever is needed. Avoid writing long comments. Keep it simple.
-- use modular approach whereever required, do not duplicated code. Use common functions instead.
-- Always verify results after implementing any feature, bug etc
+- Use proper commenting wherever is needed. Avoid writing long comments. Keep it simple.
+- use modular approach wherever required, do not duplicated code. Use common functions instead.
+- touch code only, if its required
+- think before doing anything
 - Always explain what change you made and why you made
+- Always verify results after implementing any feature, bug etc
 - Always verify, any solution must match our business needs. Do not distract from business requirements.
 - Use `uv` instead of regular `python` command
 - Avoid writing long README.md files. keep it simple, readable, effective and effecient. Use less words to explain more. add what is this project, steps to run, architecture diagram etc...

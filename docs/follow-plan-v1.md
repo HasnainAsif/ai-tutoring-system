@@ -8,7 +8,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 1 — Project Foundation
 
-- [ ] **1.1** Create `requirements.txt` with pinned versions:
+- [x] **1.1** Create `requirements.txt` with pinned versions:
   ```
   langgraph==1.1.9
   langgraph-checkpoint-sqlite==3.0.3
@@ -26,17 +26,17 @@ Follow these steps in order. Check each item off as you complete it.
   python-dotenv==1.2.2
   ```
 
-- [ ] **1.2** Create `.env.example`:
+- [x] **1.2** Create `.env.example`:
   ```
   OPENAI_API_KEY=your_openai_key_here
   TAVILY_API_KEY=your_tavily_key_here
   ```
 
-- [ ] **1.3** Create `.env` (copy from `.env.example`, fill in real keys — already gitignored)
+- [x] **1.3** Create `.env` (copy from `.env.example`, fill in real keys — already gitignored)
 
-- [ ] **1.4** Run `pip install -r requirements.txt` — confirm no errors
+- [x] **1.4** Run `pip install -r requirements.txt` — confirm no errors
 
-- [ ] **1.5** Create folder skeleton with empty `__init__.py` in each:
+- [x] **1.5** Create folder skeleton with empty `__init__.py` in each:
   ```
   graph/
   agents/
@@ -52,7 +52,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 2 — Graph State
 
-- [ ] **2.1** Create `graph/state.py` with these TypedDicts:
+- [x] **2.1** Create `graph/state.py` with these TypedDicts:
   - `TestResult` — `topic: str`, `score: float`, `max_score: float`
   - `DiagnosedGap` — `topic`, `score`, `severity` (`"severe"` <40% / `"moderate"` 40–70% / `"mild"` 70–80%), `priority: int`
   - `AlignedStandard` — `topic`, `chapter_ref` (e.g. `PTB.MATH.9.CH3`), `chapter_title`, `learning_outcomes: List[str]`, `subject`, `ptb_class`
@@ -73,7 +73,7 @@ Follow these steps in order. Check each item off as you complete it.
     - `error_message: Optional[str]`
     - `messages: Annotated[List[BaseMessage], add_messages]`
 
-- [ ] **2.2** Verify: `from graph.state import TutoringState` imports without errors
+- [x] **2.2** Verify: `from graph.state import TutoringState` imports without errors
 
 ---
 
@@ -82,22 +82,9 @@ Follow these steps in order. Check each item off as you complete it.
 > `rag/data/ptb_mathematics.json` (Class 9) and `rag/data/ptb_general_science.json` (Class 7) already exist.
 > Each file uses format: `chapter_ref`, `ptb_class`, `subject`, `chapter_number`, `chapter_title`, `prerequisite_chapters`, `topics`, `learning_outcomes`
 
-- [ ] **3.1** Create `rag/data/ptb_physics.json` — PTB Class 9–12 Physics chapters
+- ~~**3.1–3.6** Additional subjects (Physics, Chemistry, Biology, English, Urdu, CS)~~ → moved to `plan-v2.md` (post-MVP)
 
-- [ ] **3.2** Create `rag/data/ptb_chemistry.json` — PTB Class 9–12 Chemistry chapters
-
-- [ ] **3.3** Create `rag/data/ptb_biology.json` — PTB Class 9–12 Biology chapters
-
-- [ ] **3.4** Create `rag/data/ptb_english.json` — PTB Class 6–12 English chapters
-
-- [ ] **3.5** Create `rag/data/ptb_urdu.json` — PTB Class 6–12 Urdu chapters
-
-- [ ] **3.6** Create `rag/data/ptb_computer_science.json` — PTB Class 9–12 Computer Science chapters
-
-- [ ] **3.7** Validate all JSON files:
-  ```bash
-  python -c "import json, glob; [json.load(open(f)) for f in glob.glob('rag/data/*.json')]; print('All valid')"
-  ```
+- [x] **3.7** Validate all JSON files — `ptb_mathematics.json` and `ptb_general_science.json` both valid
 
 ---
 
