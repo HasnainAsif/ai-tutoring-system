@@ -21,4 +21,6 @@ class AnalyzeResponse(BaseModel):
     study_plan: Optional[dict] = None
     reasoning_trace: List[str] = []
     validation_score: Optional[float] = None
+    validation_issues: List[str] = []
+    validation_suggestions: List[str] = []
     diagnosed_gaps: List[dict] = []

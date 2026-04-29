@@ -45,8 +45,22 @@ def _show_results(data: dict):
                 st.markdown(f"{i}. {q}")
 
     score = data.get("validation_score")
-    if score is not None:
-        st.caption(f"Validation score: {score:.0%}")
+    issues = data.get("validation_issues", [])
+    suggestions = data.get("validation_suggestions", [])
+    is_valid = score is not None and score == 1.0 and not issues
+
+    label = f"Plan Validation — {'Passed' if is_valid else 'Issues Found'} ({score:.0%})" if score is not None else "Plan Validation"
+    with st.expander(label):
+        if issues:
+            st.markdown("**Issues**")
+            for issue in issues:
+                st.warning(issue)
+        if suggestions:
+            st.markdown("**Suggestions**")
+            for s in suggestions:
+                st.info(s)
+        if not issues and not suggestions:
+            st.success("No issues found.")
 
 
 # ── Page setup ────────────────────────────────────────────────────────────────

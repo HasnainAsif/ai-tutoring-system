@@ -57,12 +57,14 @@ def analyze(request: AnalyzeRequest):
             diagnosed_gaps=result.get("diagnosed_gaps", []),
         )
 
-    validation_score = result.get("validation_result", {}).get("score")
+    vr = result.get("validation_result", {})
 
     return AnalyzeResponse(
         status="success",
         study_plan=result["study_plan"],
         reasoning_trace=result.get("reasoning_trace", []),
-        validation_score=validation_score,
+        validation_score=vr.get("score"),
+        validation_issues=vr.get("issues", []),
+        validation_suggestions=vr.get("suggestions", []),
         diagnosed_gaps=result.get("diagnosed_gaps", []),
     )
