@@ -1,4 +1,6 @@
 from langchain_tavily import TavilySearch
 
-# Max 3 results per search — used by ResourceSourcingAgent to find free study materials
-tavily_tool = TavilySearch(max_results=3)
+
+def get_tavily_tool() -> TavilySearch:
+    """Create TavilySearch at call time so TAVILY_API_KEY is always read from env."""
+    return TavilySearch(max_results=3)

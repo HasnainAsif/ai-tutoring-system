@@ -189,7 +189,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 9 — ResourceSourcingAgent (parallel, one per topic)
 
-- [ ] **9.1** Create `agents/resource_agent.py`:
+- [x] **9.1** Create `agents/resource_agent.py`:
   - Function: `resource_agent_node(state: dict) -> dict`
   - Input: `{"topic": SequencedTopic, "ptb_class": int, "subject": str}`
   - Run 1–2 Tavily searches for this one topic:
@@ -198,14 +198,14 @@ Follow these steps in order. Check each item off as you complete it.
   - Return max 2–3 free resources: `{"sourced_resources": [SourcedResource, ...]}`
   - Note: `operator.add` reducer in state merges lists from all parallel instances
 
-- [ ] **9.2** Add cell to `tests/walkthrough.ipynb` § *Step 9 — ResourceSourcingAgent*
+- [x] **9.2** Add cell to `tests/walkthrough.ipynb` § *Step 9 — ResourceSourcingAgent*
   - Run for topic "Logarithms" (class 9, mathematics), print each sourced resource: title, url, source
 
 ---
 
 ## STEP 10 — PlanGenerationAgent
 
-- [ ] **10.1** Create `agents/plan_generation_agent.py`:
+- [x] **10.1** Create `agents/plan_generation_agent.py`:
   - Function: `plan_generation_node(state: TutoringState) -> dict`
   - LLM: `ChatOpenAI(model=PLAN_GENERATION_MODEL)` from `config.py` with `with_structured_output(StudyPlan)`
   - Inputs used: `sequenced_topics`, `sourced_resources`, `diagnosed_gaps`
@@ -213,7 +213,7 @@ Follow these steps in order. Check each item off as you complete it.
   - Distribute: severe gaps → Week 1; synthesis → Week 4
   - Return: `{"study_plan": {...}}`
 
-- [ ] **10.2** Add cell to `tests/walkthrough.ipynb` § *Step 10 — PlanGenerationAgent*
+- [x] **10.2** Add cell to `tests/walkthrough.ipynb` § *Step 10 — PlanGenerationAgent*
   - Print each week: theme, topics, daily tasks (day + task + resource), check-in questions
 
 ---
