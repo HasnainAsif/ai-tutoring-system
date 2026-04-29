@@ -220,7 +220,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 11 — ValidatorAgent
 
-- [ ] **11.1** Create `agents/validator_agent.py`:
+- [x] **11.1** Create `agents/validator_agent.py`:
   - Function: `validator_node(state: TutoringState) -> dict`
   - LLM: `ChatOpenAI(model=VALIDATOR_MODEL)` from `config.py` with `with_structured_output(ValidationResult)`
   - Checks:
@@ -231,7 +231,7 @@ Follow these steps in order. Check each item off as you complete it.
   - Increment `iteration_count` by 1
   - Return: `{"validation_result": {"is_valid": bool, "score": float, "issues": [...], "suggestions": [...]}, "iteration_count": N+1}`
 
-- [ ] **11.2** Add cell to `tests/walkthrough.ipynb` § *Step 11 — ValidatorAgent*
+- [x] **11.2** Add cell to `tests/walkthrough.ipynb` § *Step 11 — ValidatorAgent*
   - Print validation result: is_valid, score, any issues or suggestions
 
 ---
