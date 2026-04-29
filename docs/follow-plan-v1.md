@@ -285,7 +285,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 13 — API
 
-- [ ] **13.1** Create `api/schemas.py`:
+- [x] **13.1** Create `api/schemas.py`:
   ```python
   class TestResultSchema(BaseModel):
       topic: str
@@ -306,7 +306,7 @@ Follow these steps in order. Check each item off as you complete it.
       diagnosed_gaps: List[dict] = []
   ```
 
-- [ ] **13.2** Create `api/main.py`:
+- [x] **13.2** Create `api/main.py`:
   - `app = FastAPI()`
   - On startup (`@app.on_event("startup")`): initialize `vectorstore` (RAG embed), call `build_graph()` and store as global
   - `POST /analyze` handler:
@@ -315,13 +315,16 @@ Follow these steps in order. Check each item off as you complete it.
     - If `result.get("error_message")` → return `AnalyzeResponse(status="error", error_message=...)`
     - Else → return `AnalyzeResponse(status="success", study_plan=result["study_plan"], ...)`
 
-- [ ] **13.3** Start and test API:
+- [x] **13.3** Start and test API:
   ```bash
   uvicorn api.main:app --reload
   # Open http://localhost:8000/docs
   # POST /analyze with STUDENT_1 data from tests/sample_data.py
   ```
   - Confirm: `status: "success"`, `study_plan.weeks` has 4 entries
+
+- [x] **13.4** Add cell to `tests/walkthrough.ipynb` § *Step 13 — Full Graph Invocation*
+  - Invoke `build_graph()` with STUDENT_1, print gaps, standards, topics, resources, plan weeks, validation score, iteration count, and full reasoning trace
 
 ---
 
