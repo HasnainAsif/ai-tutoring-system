@@ -355,18 +355,18 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 15 — End-to-End Verification
 
-- [ ] **15.1** Full pipeline — STUDENT_1 (Class 9 Mathematics):
+- [x] **15.1** Full pipeline — STUDENT_1 (Class 9 Mathematics):
   - Input: Logarithms 22%, Algebraic Expressions 35%, Linear Equations 48%, Matrices 61%, Ratio and Proportion 74%, Sets 82%, Real Numbers 91%
   - Expected: 5 gaps diagnosed · 5 PTB chapters mapped · Algebraic Expressions sequenced before Logarithms · 5 parallel resource agents run · 4-week plan generated · validator passes
 
-- [ ] **15.2** Full pipeline — STUDENT_2 (Class 7 General Science):
+- [x] **15.2** Full pipeline — STUDENT_2 (Class 7 General Science):
   - Input: Electricity and Magnetism 30%, Atoms and Molecules 44%, Acids Bases and Salts 58%, Human Digestive System 71%, Plant Kingdom 80%, The Atmosphere 88%
   - Expected: 4 gaps diagnosed · correct PTB.GSCI.7.CH* refs mapped · prerequisite ordering respected · 4-week plan generated
 
-- [ ] **15.3** Error path test:
+- [x] **15.3** Error path test:
   - Input topic: `"Quantum Entanglement"` with score 30
   - Expected: `status: "error"`, `error_message` contains "Could not confidently match"
 
-- [ ] **15.4** Confirm `reasoning_trace` has ≥5 entries (diagnostic + curriculum + sequencing + plan + validator)
+- [x] **15.4** Confirm `reasoning_trace` has ≥5 entries (diagnostic + curriculum + sequencing + plan + validator)
 
-- [ ] **15.5** Confirm each week has ≥3 check-in questions
+- [x] **15.5** Confirm each week has ≥3 check-in questions

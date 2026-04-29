@@ -17,9 +17,10 @@ _graph = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global _graph
-    _ = vectorstore  # ensure embedder is initialized
-    _graph = build_graph()
-    yield
+    _ = vectorstore        # runs ONCE at startup — loads ChromaDB into memory and ensure embedder is initialized
+    _graph = build_graph() # runs ONCE at startup — compiles the LangGraph pipeline
+    yield                  # app is live here, handling /analyze requests               
+                           # (nothing after yield = no cleanup needed)  
 
 
 app = FastAPI(title="AI Tutoring System", lifespan=lifespan)
