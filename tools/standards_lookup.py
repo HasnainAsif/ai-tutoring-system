@@ -7,7 +7,6 @@ from langchain_core.tools.retriever import create_retriever_tool
 
 from rag.standards_embedder import vectorstore
 
-
 def get_standards_tool(ptb_class: int, subject: str):
     """Return a retriever tool scoped to the given class and subject."""
     retriever = vectorstore.as_retriever(
