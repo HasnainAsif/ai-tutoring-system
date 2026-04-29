@@ -154,26 +154,27 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 7 — CurriculumAlignmentAgent
 
-- [ ] **7.1** Create `agents/curriculum_agent.py`:
+- [x] **7.1** Create `agents/curriculum_agent.py`:
   - Function: `curriculum_node(state: TutoringState) -> dict`
   - For each gap topic:
     - `docs_with_scores = query_curriculum(topic, k=3, ptb_class=state["ptb_class"], subject=state["subject"])`
     - `best_score = docs_with_scores[0][1]`
-    - If `best_score < 0.70` → return `{"error_message": f"Could not confidently match '{topic}' to any PTB chapter (best score: {best_score:.2f}). Please check the topic name and try again."}`
-    - If `best_score >= 0.70` → LLM confirms match using `ChatOpenAI(model=CURRICULUM_MODEL).with_structured_output(VerifiedStandard)`
+    - Chroma returns L2 distances (lower = more similar). Threshold: `MATCH_THRESHOLD = 1.0`
+    - If `best_score > MATCH_THRESHOLD` → return `{"error_message": f"Could not confidently match '{topic}' to any PTB chapter (best L2 distance: {best_score:.2f}). Please check the topic name and try again."}`
+    - If `best_score <= MATCH_THRESHOLD` → LLM confirms match using `ChatOpenAI(model=CURRICULUM_MODEL).with_structured_output(VerifiedStandard)`
   - Return: `{"aligned_standards": [...], "reasoning_trace": [...]}` on success
 
-- [ ] **7.2** Add cell to `tests/walkthrough.ipynb` § *Step 7 — CurriculumAlignmentAgent*
+- [x] **7.2** Add cell to `tests/walkthrough.ipynb` § *Step 7 — CurriculumAlignmentAgent*
   - Run with STUDENT_1 gaps, print each aligned standard (topic → chapter_ref → chapter_title)
   - Run with a fake topic (e.g. `"zzz_unknown"`), print the error message returned
 
-- [ ] **7.3** Run with STUDENT_1 — print all 5 aligned standards with learning outcomes
+- [x] **7.3** Run with STUDENT_1 — print all 5 aligned standards with learning outcomes
 
 ---
 
 ## STEP 8 — SequencingAgent
 
-- [ ] **8.1** Create `agents/sequencing_agent.py`:
+- [x] **8.1** Create `agents/sequencing_agent.py`:
   - Function: `sequencing_node(state: TutoringState) -> dict`
   - LLM: `ChatOpenAI(model=SEQUENCING_MODEL)` from `config.py` with `with_structured_output(SequencingOutput)`
   - Orders topics by PTB chapter prerequisites (use `prerequisite_chapters` from aligned metadata)
@@ -181,7 +182,7 @@ Follow these steps in order. Check each item off as you complete it.
   - Generates plain-English reasoning per ordering decision, e.g. _"We cover Algebraic Expressions before Logarithms because logarithms require algebraic fluency per PTB Class 9 syllabus."_
   - Return: `{"sequenced_topics": [...], "reasoning_trace": [...]}`
 
-- [ ] **8.2** Add cell to `tests/walkthrough.ipynb` § *Step 8 — SequencingAgent*
+- [x] **8.2** Add cell to `tests/walkthrough.ipynb` § *Step 8 — SequencingAgent*
   - Print each sequenced topic: order, topic, week_assignment, prerequisites, reasoning
 
 ---

@@ -15,11 +15,6 @@
 - You can disagree with snippets and could comeup with better code. But you have to explain, why you did this.
 - Follow the plan from file docs/follow-plan-v1.md
 
-## Pydantic v2
-
-- Use `typing_extensions.TypedDict`, not `typing.TypedDict` — Pydantic v2 requires it on Python < 3.12.
-- Structured output schemas (`with_structured_output`) must use `pydantic.BaseModel`, not TypedDicts.
-
 ## Code Requirements
 
 - keep code simple and clean. Donot complicate things

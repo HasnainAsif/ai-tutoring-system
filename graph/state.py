@@ -1,9 +1,8 @@
 import operator
-from typing import Annotated, Any, Dict, List, Optional
+from typing import Annotated, Any, Dict, List, Optional, TypedDict
 
 from langchain_core.messages import BaseMessage
 from langgraph.graph.message import add_messages
-from typing_extensions import TypedDict
 
 
 # Raw test score entered by the tutor for a single topic
@@ -27,6 +26,7 @@ class AlignedStandard(TypedDict):
     chapter_ref: str  # e.g. PTB.MATH.9.CH3
     chapter_title: str
     learning_outcomes: List[str]
+    prerequisite_chapters: List[str]  # chapter_refs that must come first
     subject: str
     ptb_class: int
 
