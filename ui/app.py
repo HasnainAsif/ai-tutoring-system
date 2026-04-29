@@ -196,18 +196,23 @@ if st.button("Generate 4-Week Study Plan", type="primary", use_container_width=T
     if not test_results:
         st.warning("Enter at least one topic before generating.")
     else:
+        api_error = None
+        data = None
         with st.spinner("Generating plan... this may take up to 60 seconds."):
             try:
                 resp = requests.post(API_URL, json={
                     "ptb_class": ptb_class,
                     "subject": subject.lower().replace(" ", "_"),
                     "test_results": test_results,
-                }, timeout=120)
+                }, timeout=300)
                 resp.raise_for_status()
                 data = resp.json()
             except Exception as e:
-                st.error(f"Could not reach the API: {e}")
-                st.stop()
+                api_error = str(e)
+
+        if api_error:
+            st.error(f"Could not reach the API: {api_error}")
+            st.stop()
 
         if data["status"] == "error":
             st.warning(data.get("error_message", "Unknown error from pipeline."))
