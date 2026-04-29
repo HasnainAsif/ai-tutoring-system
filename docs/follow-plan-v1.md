@@ -141,13 +141,13 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 6 — DiagnosticAgent
 
-- [ ] **6.1** Create `agents/diagnostic_agent.py`:
+- [x] **6.1** Create `agents/diagnostic_agent.py`:
   - Function: `diagnostic_node(state: TutoringState) -> dict`
   - LLM: `ChatOpenAI(model=DIAGNOSTIC_MODEL)` from `config.py` with `with_structured_output(DiagnosticOutput)`
   - Logic: compute mastery % per topic → classify severity → exclude ≥80% → rank by priority (severe=1, moderate=2, mild=3)
   - Return: `{"diagnosed_gaps": [...], "reasoning_trace": state["reasoning_trace"] + [new_entry]}`
 
-- [ ] **6.2** Add cell to `tests/walkthrough.ipynb` § *Step 6 — DiagnosticAgent*
+- [x] **6.2** Add cell to `tests/walkthrough.ipynb` § *Step 6 — DiagnosticAgent*
   - Run `diagnostic_node` with STUDENT_1, print each diagnosed gap with its severity and priority
 
 ---
