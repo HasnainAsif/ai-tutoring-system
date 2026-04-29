@@ -2,6 +2,8 @@
 
 Generates a personalized 4-week study plan for students (grades 6–12) based on test results. Aligns weak topics to PTB curriculum chapters, sequences by prerequisites, sources free online resources, and validates the plan.
 
+For step-by-step execution of each agent, see [`tests/walkthrough.ipynb`](tests/walkthrough.ipynb).
+
 ---
 
 ## Architecture
@@ -116,6 +118,40 @@ Expected: 4 gaps diagnosed · PTB.GSCI.7.CH* chapters mapped · 4-week plan
 | Quantum Entanglement | 30 |
 
 Expected: warning — "Could not confidently match 'Quantum Entanglement' to any PTB chapter"
+
+---
+
+## Pipeline Diagram
+
+> Requires **Markdown Preview Enhanced** VS Code extension to render.
+
+```mermaid
+flowchart TD
+    S([START]) --> diag["DiagnosticAgent<br/>Score topics — severity + priority"]
+    diag --> curr["CurriculumAlignmentAgent<br/>RAG — match gaps to PTB chapters"]
+
+    curr -->|error| E1([END])
+    curr -->|continue| seq["SequencingAgent<br/>Order by prerequisites, assign weeks"]
+
+    seq -->|"Send — parallel"| r1["ResourceAgent #1<br/>Tavily search"]
+    seq -->|"Send — parallel"| r2["ResourceAgent #2<br/>Tavily search"]
+    seq -->|"Send — parallel"| rN["ResourceAgent #N<br/>Tavily search"]
+
+    r1 --> merge(["sourced_resources merge<br/>operator.add reducer"])
+    r2 --> merge
+    rN --> merge
+
+    merge --> plan["PlanGenerationAgent<br/>Build 4-week study plan"]
+    plan --> val["ValidatorAgent<br/>Check plan quality"]
+
+    val -->|"is_valid or iterations >= 2"| E2([END])
+    val -->|resequence| seq
+
+    style r1 fill:#d4edda,stroke:#28a745,color:#155724
+    style r2 fill:#d4edda,stroke:#28a745,color:#155724
+    style rN fill:#d4edda,stroke:#28a745,color:#155724
+    style merge fill:#fff3cd,stroke:#ffc107,color:#856404
+```
 
 ---
 
