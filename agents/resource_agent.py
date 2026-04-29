@@ -1,7 +1,7 @@
 from urllib.parse import urlparse
 
 from graph.state import SourcedResource
-from tools.tavily_search import get_tavily_tool
+from tools.tavily_search import search as tavily_search
 
 # Free educational sources we target
 _SOURCE_MAP = {
@@ -21,17 +21,6 @@ def _classify_source(url: str) -> tuple[str, str]:
     return domain, "article"
 
 
-def _search(query: str) -> list[dict]:
-    result = get_tavily_tool().invoke({"query": query})
-    if isinstance(result, list):
-        return result
-    if isinstance(result, dict):
-        if "error" in result:
-            raise RuntimeError(f"Tavily search failed: {result['error']}")
-        return result.get("results", [])
-    return []
-
-
 def resource_agent_node(state: dict) -> dict:
     """Find 2-3 free resources for one topic via Tavily search."""
     topic = state["topic"]
@@ -48,7 +37,7 @@ def resource_agent_node(state: dict) -> dict:
     resources: list[SourcedResource] = []
 
     for query in queries:
-        for item in _search(query):
+        for item in tavily_search(query):
             url = item.get("url", "")
             if not url or url in seen_urls:
                 continue
