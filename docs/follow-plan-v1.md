@@ -6,6 +6,8 @@ Follow these steps in order. Check each item off as you complete it.
 
 > **Model config:** All model names are defined in `config.py` as per-agent constants (`DIAGNOSTIC_MODEL`, `CURRICULUM_MODEL`, `SEQUENCING_MODEL`, `RESOURCE_MODEL`, `PLAN_GENERATION_MODEL`, `VALIDATOR_MODEL`, `EMBEDDING_MODEL`). Each agent imports its own constant — change one without affecting others.
 
+> **Verification notebook:** `tests/walkthrough.ipynb` — interactive source of truth for manually validating each step. Purpose: lets you run the pipeline step-by-step, see real outputs at each stage, and understand the data flow from test results → diagnosed gaps → aligned standards → sequenced topics → study plan. Each step's verification code lives in its own cell, preceded by a markdown cell with a short title (e.g. `## Step 4.3 — RAG Retrieval`). Every code cell should be self-contained and runnable top to bottom. Run cells in order to trace the full pipeline end to end.
+
 ---
 
 ## STEP 1 — Project Foundation
@@ -145,13 +147,8 @@ Follow these steps in order. Check each item off as you complete it.
   - Logic: compute mastery % per topic → classify severity → exclude ≥80% → rank by priority (severe=1, moderate=2, mild=3)
   - Return: `{"diagnosed_gaps": [...], "reasoning_trace": state["reasoning_trace"] + [new_entry]}`
 
-- [ ] **6.2** Test with STUDENT_1 (Class 9 Math, 7 topics):
-  ```python
-  from tests.sample_data import STUDENT_1
-  from agents.diagnostic_agent import diagnostic_node
-  result = diagnostic_node({**STUDENT_1, "diagnosed_gaps": [], "reasoning_trace": [], ...})
-  assert len(result["diagnosed_gaps"]) == 5  # Sets + Real Numbers excluded (≥80%)
-  ```
+- [ ] **6.2** Add cell to `tests/walkthrough.ipynb` § *Step 6 — DiagnosticAgent*
+  - Run `diagnostic_node` with STUDENT_1, print each diagnosed gap with its severity and priority
 
 ---
 
@@ -166,13 +163,11 @@ Follow these steps in order. Check each item off as you complete it.
     - If `best_score >= 0.70` → LLM confirms match using `ChatOpenAI(model=CURRICULUM_MODEL).with_structured_output(VerifiedStandard)`
   - Return: `{"aligned_standards": [...], "reasoning_trace": [...]}` on success
 
-- [ ] **7.2** Test error path (score < 0.70):
-  ```python
-  result = curriculum_node({..., "diagnosed_gaps": [{"topic": "zzz_fake_topic", ...}]})
-  assert result.get("error_message") is not None
-  ```
+- [ ] **7.2** Add cell to `tests/walkthrough.ipynb` § *Step 7 — CurriculumAlignmentAgent*
+  - Run with STUDENT_1 gaps, print each aligned standard (topic → chapter_ref → chapter_title)
+  - Run with a fake topic (e.g. `"zzz_unknown"`), print the error message returned
 
-- [ ] **7.3** Test success path with STUDENT_1 gaps — confirm `aligned_standards` has 5 entries
+- [ ] **7.3** Run with STUDENT_1 — print all 5 aligned standards with learning outcomes
 
 ---
 
@@ -186,7 +181,8 @@ Follow these steps in order. Check each item off as you complete it.
   - Generates plain-English reasoning per ordering decision, e.g. _"We cover Algebraic Expressions before Logarithms because logarithms require algebraic fluency per PTB Class 9 syllabus."_
   - Return: `{"sequenced_topics": [...], "reasoning_trace": [...]}`
 
-- [ ] **8.2** Test: all topics have `week_assignment` in range 1–4, ordered by `order` field
+- [ ] **8.2** Add cell to `tests/walkthrough.ipynb` § *Step 8 — SequencingAgent*
+  - Print each sequenced topic: order, topic, week_assignment, prerequisites, reasoning
 
 ---
 
@@ -201,12 +197,8 @@ Follow these steps in order. Check each item off as you complete it.
   - Return max 2–3 free resources: `{"sourced_resources": [SourcedResource, ...]}`
   - Note: `operator.add` reducer in state merges lists from all parallel instances
 
-- [ ] **9.2** Test single agent call:
-  ```python
-  from agents.resource_agent import resource_agent_node
-  result = resource_agent_node({"topic": {"topic": "Logarithms", "chapter_ref": "PTB.MATH.9.CH3", ...}, "ptb_class": 9, "subject": "mathematics"})
-  assert len(result["sourced_resources"]) > 0
-  ```
+- [ ] **9.2** Add cell to `tests/walkthrough.ipynb` § *Step 9 — ResourceSourcingAgent*
+  - Run for topic "Logarithms" (class 9, mathematics), print each sourced resource: title, url, source
 
 ---
 
@@ -220,7 +212,8 @@ Follow these steps in order. Check each item off as you complete it.
   - Distribute: severe gaps → Week 1; synthesis → Week 4
   - Return: `{"study_plan": {...}}`
 
-- [ ] **10.2** Test: `study_plan["weeks"]` has 4 entries, each week has ≥3 `check_in_questions`
+- [ ] **10.2** Add cell to `tests/walkthrough.ipynb` § *Step 10 — PlanGenerationAgent*
+  - Print each week: theme, topics, daily tasks (day + task + resource), check-in questions
 
 ---
 
@@ -237,7 +230,8 @@ Follow these steps in order. Check each item off as you complete it.
   - Increment `iteration_count` by 1
   - Return: `{"validation_result": {"is_valid": bool, "score": float, "issues": [...], "suggestions": [...]}, "iteration_count": N+1}`
 
-- [ ] **11.2** Test: a well-formed study plan returns `is_valid: True`
+- [ ] **11.2** Add cell to `tests/walkthrough.ipynb` § *Step 11 — ValidatorAgent*
+  - Print validation result: is_valid, score, any issues or suggestions
 
 ---
 
@@ -283,12 +277,8 @@ Follow these steps in order. Check each item off as you complete it.
   - Compile: `graph.compile(checkpointer=SqliteSaver.from_conn_string(":memory:"))`
   - Export `build_graph() -> CompiledGraph`
 
-- [ ] **12.3** Test graph compiles:
-  ```python
-  from graph.graph_builder import build_graph
-  g = build_graph()
-  print(g.get_graph().draw_ascii())  # should show all nodes connected
-  ```
+- [ ] **12.3** Add cell to `tests/walkthrough.ipynb` § *Step 12 — Graph Wiring*
+  - Build the graph, print ASCII diagram showing all nodes and edges connected
 
 ---
 
