@@ -1,3 +1,5 @@
+import uuid
+
 import requests
 import streamlit as st
 
@@ -66,27 +68,32 @@ st.divider()
 st.subheader("Test Results")
 
 if "topics" not in st.session_state:
-    st.session_state.topics = [{"topic": "", "score": 50}]
+    st.session_state.topics = [{"id": str(uuid.uuid4()), "topic": "", "score": 50}]
 
+to_remove = None
 for i, row in enumerate(st.session_state.topics):
+    rid = row["id"]
     c1, c2, c3 = st.columns([3, 2, 1])
     with c1:
-        st.session_state.topics[i]["topic"] = st.text_input(
-            "Topic", value=row["topic"], key=f"topic_{i}",
+        st.text_input(
+            "Topic", key=f"topic_{rid}",
             label_visibility="collapsed", placeholder=f"Topic {i + 1}",
         )
     with c2:
-        st.session_state.topics[i]["score"] = st.number_input(
-            "Score", value=float(row["score"]), min_value=0.0, max_value=100.0,
-            step=1.0, key=f"score_{i}", label_visibility="collapsed",
+        st.number_input(
+            "Score", min_value=0.0, max_value=100.0,
+            step=1.0, key=f"score_{rid}", label_visibility="collapsed",
         )
     with c3:
-        if st.button("✕", key=f"remove_{i}") and len(st.session_state.topics) > 1:
-            st.session_state.topics.pop(i)
-            st.rerun()
+        if st.button("✕", key=f"remove_{rid}") and len(st.session_state.topics) > 1:
+            to_remove = rid
+
+if to_remove:
+    st.session_state.topics = [r for r in st.session_state.topics if r["id"] != to_remove]
+    st.rerun()
 
 if st.button("+ Add Topic"):
-    st.session_state.topics.append({"topic": "", "score": 50})
+    st.session_state.topics.append({"id": str(uuid.uuid4()), "topic": "", "score": 50})
     st.rerun()
 
 # ── Generate ──────────────────────────────────────────────────────────────────
@@ -94,9 +101,13 @@ if st.button("+ Add Topic"):
 st.divider()
 if st.button("Generate 4-Week Study Plan", type="primary", use_container_width=True):
     test_results = [
-        {"topic": r["topic"], "score": r["score"], "max_score": 100}
+        {
+            "topic": st.session_state.get(f"topic_{r['id']}", ""),
+            "score": st.session_state.get(f"score_{r['id']}", 0),
+            "max_score": 100,
+        }
         for r in st.session_state.topics
-        if r["topic"].strip()
+        if st.session_state.get(f"topic_{r['id']}", "").strip()
     ]
 
     if not test_results:
