@@ -330,7 +330,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 14 — Streamlit UI
 
-- [ ] **14.1** Create `ui/app.py`:
+- [x] **14.1** Create `ui/app.py`:
   - Title: `"AI Tutoring System — Punjab Text Board"`
   - `st.selectbox("Class", [6,7,8,9,10,11,12])`
   - `st.selectbox("Subject", ...)` — filter by class (Physics/Chemistry/Biology/CS only for class ≥9)
@@ -344,7 +344,7 @@ Follow these steps in order. Check each item off as you complete it.
       - Daily tasks as a table (Day | Task | Resource | Duration)
       - Check-in questions as numbered list (plain text, tutor copies manually)
 
-- [ ] **14.2** Run and test UI:
+- [x] **14.2** Run and test UI:
   ```bash
   streamlit run ui/app.py
   ```
