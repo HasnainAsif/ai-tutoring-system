@@ -238,7 +238,7 @@ Follow these steps in order. Check each item off as you complete it.
 
 ## STEP 12 — Graph Wiring
 
-- [ ] **12.1** Create `graph/edges.py` with three functions:
+- [x] **12.1** Create `graph/edges.py` with three functions:
 
   ```python
   from langgraph.types import Send
@@ -264,7 +264,7 @@ Follow these steps in order. Check each item off as you complete it.
       return "resequence"
   ```
 
-- [ ] **12.2** Create `graph/graph_builder.py`:
+- [x] **12.2** Create `graph/graph_builder.py`:
   - `from langgraph.graph import StateGraph, START, END`
   - `from langgraph.checkpoint.sqlite import SqliteSaver`
   - Add all 6 nodes
@@ -275,10 +275,10 @@ Follow these steps in order. Check each item off as you complete it.
     - `resource_agent_node → plan_generation_node`
     - `plan_generation_node → validator_node`
     - Conditional after `validator_node`: `should_resequence` → `{"end": END, "resequence": "sequencing_node"}`
-  - Compile: `graph.compile(checkpointer=SqliteSaver.from_conn_string(":memory:"))`
+  - Compile: `graph.compile(checkpointer=MemorySaver())`
   - Export `build_graph() -> CompiledGraph`
 
-- [ ] **12.3** Add cell to `tests/walkthrough.ipynb` § *Step 12 — Graph Wiring*
+- [x] **12.3** Add cell to `tests/walkthrough.ipynb` § *Step 12 — Graph Wiring*
   - Build the graph, print ASCII diagram showing all nodes and edges connected
 
 ---
