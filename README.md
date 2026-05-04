@@ -4,6 +4,8 @@ Generates a personalized 4-week study plan for students (grades 6–12) based on
 
 For step-by-step execution of each agent, see [`tests/walkthrough.ipynb`](tests/walkthrough.ipynb).
 
+**Implementation plan [`docs/follow-plan-v1.md`](docs/follow-plan-v1.md) — completed.**
+
 ---
 
 ## Architecture
