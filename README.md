@@ -6,6 +6,8 @@ For step-by-step execution of each agent, see [`tests/walkthrough.ipynb`](tests/
 
 **Implementation plan [`docs/follow-plan-v1.md`](docs/follow-plan-v1.md) — completed.**
 
+**Development approach (planning → checklist → incremental execution): [`docs/development-approach/approach.md`](docs/development-approach/approach.md)**
+
 ---
 
 ## Architecture
@@ -36,6 +38,12 @@ Streamlit UI  ──POST /analyze──►  FastAPI
 
 ---
 
+## Requirements
+
+- Python 3.13+
+- OpenAI API key ([platform.openai.com](https://platform.openai.com))
+- Tavily API key ([app.tavily.com](https://app.tavily.com)) — optional, only needed if `USE_TAVILY=True`
+
 ## Setup
 
 ```bash
@@ -47,10 +55,11 @@ cd ai-tutoring-system
 pip install uv
 
 # 3. Create virtual environment and install dependencies
-uv sync
+uv venv
+uv pip install -r requirements.txt
 
 # 4. Copy env file and fill in API keys
-cp .env.example .env
+cp .env.example .env   # Windows: copy .env.example .env
 ```
 
 Edit `.env`:
