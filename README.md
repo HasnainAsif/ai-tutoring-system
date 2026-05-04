@@ -1,4 +1,4 @@
-# AI Tutoring System — Punjab Text Board
+# AI Tutoring System (Personalized Curriculum Builder) — Punjab Text Board
 
 Generates a personalized 4-week study plan for students (grades 6–12) based on test results. Aligns weak topics to PTB curriculum chapters, sequences by prerequisites, sources free online resources, and validates the plan.
 
